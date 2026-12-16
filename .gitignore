@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+wp-config.php
+*.pem
+*.key
+
+# WordPress local environment
+wp-admin/
+wp-includes/
+wp-content/uploads/
+wp-content/cache/
+
+# Logs and databases
+*.log
+*.sql
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Testing
+playwright-report/
+test-results/
+.phpunit.result.cache

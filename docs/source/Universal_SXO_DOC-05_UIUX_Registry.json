@@ -1,0 +1,2848 @@
+{
+  "document": "DOC-05 UI/UX screen-action registry",
+  "status": "proposed; G0 pending",
+  "source": [
+    "DOC-03 Feature Registry",
+    "DOC-04 Architecture Registry"
+  ],
+  "screens": [
+    {
+      "id": "overview",
+      "title": "Overview & general settings",
+      "navigation": "Overview",
+      "purpose": "Show actual local status and configure appearance preferences",
+      "layout": "Setup status; package/version inventory; audit cards with unknown state; general settings form",
+      "acceptance": "No invented score; permission-filtered navigation; stale timestamps visible",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "onboarding",
+      "title": "Setup wizard",
+      "navigation": "Overview / Setup",
+      "purpose": "Non-destructive initial configuration",
+      "layout": "Stepper: profile, builder preference, preset, review; Skip and resume",
+      "acceptance": "Skip preserves settings; wizard commits only approved choices",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "modules",
+      "title": "Module manager",
+      "navigation": "Components / Modules",
+      "purpose": "Manage dependencies and optional features",
+      "layout": "Searchable module cards with enabled/dependency status; config drawer; impact confirmation",
+      "acceptance": "Missing dependency disables enable action with reason; failed save preserves state",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "design",
+      "title": "Global design studio",
+      "navigation": "Global Design",
+      "purpose": "Manage website tokens with preview",
+      "layout": "Token tabs, editable fields, responsive preview, undo draft, sticky save bar",
+      "acceptance": "Unsaved preview does not mutate live site; reset is scoped; revision conflicts detected",
+      "action_count": 10,
+      "status": "proposed"
+    },
+    {
+      "id": "sync",
+      "title": "Builder design sync",
+      "navigation": "Global Design / Sync",
+      "purpose": "Compare supported token mappings",
+      "layout": "Provider picker; source/target diff; unsupported and unchanged rows; apply reviewed selection",
+      "acceptance": "No silent overwrite or proprietary database writes; unavailable provider explains limitation",
+      "action_count": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "snapshots",
+      "title": "Design snapshots",
+      "navigation": "Global Design / History",
+      "purpose": "Restore reviewed design versions",
+      "layout": "Snapshot list with date/actor/scope; diff preview; restore confirmation",
+      "acceptance": "Restore creates new revision; stale changes require fresh preview",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "header",
+      "title": "Header & footer studio",
+      "navigation": "Theme Builder / Header & Footer",
+      "purpose": "Configure native shell and optional regions",
+      "layout": "Desktop/tablet/mobile preview; region tree; inspector; reorder buttons; sticky controls",
+      "acceptance": "No duplicate landmarks; native P0 settings separated from P1 drag/drop",
+      "action_count": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation & mega menu",
+      "navigation": "Theme Builder / Navigation",
+      "purpose": "Configure existing WordPress menus",
+      "layout": "Menu selector; hierarchy preview; column controls; keyboard guidance",
+      "acceptance": "Preserve menu data; no JS-only navigation; Escape and focus restoration",
+      "action_count": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "templates",
+      "title": "Template library",
+      "navigation": "Theme Builder / Templates",
+      "purpose": "Find and manage portable templates",
+      "layout": "Filter location/status/provider; table with draft/published badges; row actions; pagination",
+      "acceptance": "Only authorized objects shown; destructive actions confirmed; drafts not public",
+      "action_count": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "template-editor",
+      "title": "Template editor & conditions",
+      "navigation": "Theme Builder / Editor",
+      "purpose": "Edit portable template and preview context",
+      "layout": "Block editing canvas; condition tree; context selector; revisions; publish panel",
+      "acceptance": "No double render; conflict preview; publish checks capabilities; revision recovery",
+      "action_count": 6,
+      "status": "proposed"
+    },
+    {
+      "id": "grid",
+      "title": "Grid & loop editor",
+      "navigation": "Theme Builder / Grid",
+      "purpose": "Build reusable cards and bounded queries",
+      "layout": "Query controls; card editor; sample data; pagination preview",
+      "acceptance": "Bound query count and visibility; public fallback links; no private fields",
+      "action_count": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "dynamic",
+      "title": "Dynamic field picker",
+      "navigation": "Editor / Inspector",
+      "purpose": "Choose authorized data bindings",
+      "layout": "Source picker; field search; type formatter; fallback value; sample preview",
+      "acceptance": "Private fields absent; context escaping and empty fallback",
+      "action_count": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "components",
+      "title": "Pattern & block library",
+      "navigation": "Components",
+      "purpose": "Insert reusable semantic UI",
+      "layout": "Categories; pattern previews; insert into existing editor; block inspector",
+      "acceptance": "No external builder dependency for native patterns; accessible interaction",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "motion",
+      "title": "Motion inspector",
+      "navigation": "Editor / Motion",
+      "purpose": "Configure optional effects",
+      "layout": "Effect selector; duration/easing; reduced-motion preview; per-component reset",
+      "acceptance": "Reduced-motion disables nonessential effects; content visible without JS",
+      "action_count": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "integrations",
+      "title": "Integration manager",
+      "navigation": "Integrations",
+      "purpose": "Detect and configure adapters",
+      "layout": "Builder/SEO/plugin tabs; version and ownership; preference picker; documentation",
+      "acceptance": "Unknown is not certified; never auto-activate paid plugin or override SEO owner",
+      "action_count": 6,
+      "status": "proposed"
+    },
+    {
+      "id": "compatibility",
+      "title": "Compatibility & conflict report",
+      "navigation": "Integrations / Diagnostics",
+      "purpose": "Review test evidence and suspected conflicts",
+      "layout": "Versioned records; evidence date; affected context; export; recommended action",
+      "acceptance": "Separate detected and suspected conflict; no live auto-deactivation",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "audit-list",
+      "title": "SXO audit workspace",
+      "navigation": "SXO Center",
+      "purpose": "Start, cancel and track bounded audits",
+      "layout": "Page selector; check categories; job queue; progress with unknown totals; cancel",
+      "acceptance": "Permission checked per page; no arbitrary URL; cancellation truthful",
+      "action_count": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "audit-report",
+      "title": "SXO findings report",
+      "navigation": "SXO Center / Findings",
+      "purpose": "Review evidence and recheck",
+      "layout": "Severity filter; check ID/version; evidence; confidence; action recommendation; recheck",
+      "acceptance": "Unknown data never counted as pass; no automatic SEO writes",
+      "action_count": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "seo",
+      "title": "Search readiness & internal links",
+      "navigation": "SXO Center / Search",
+      "purpose": "Inspect indexability and content gaps",
+      "layout": "Provider ownership; page findings; bounded scan controls; internal link suggestions",
+      "acceptance": "Read-only diagnostics; no unapproved indexing/redirect changes",
+      "action_count": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "publish",
+      "title": "Pre-publish quality advisory",
+      "navigation": "Editor / Publish",
+      "purpose": "Show quality issues before publication",
+      "layout": "Side panel: errors, warnings, unknown checks; recheck; native publish flow",
+      "acceptance": "Advisory does not override WP publishing permissions; explicit documented blocking policy only",
+      "action_count": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "conversion",
+      "title": "Conversion & campaigns",
+      "navigation": "SXO Center / Conversion",
+      "purpose": "Configure placements, popups and opt-in events",
+      "layout": "Placement list; device/language preview; frequency and consent; event mapping",
+      "acceptance": "No fake urgency, intrusive overlay or sensitive field capture",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics connections & experiments",
+      "navigation": "SXO Center / Analytics",
+      "purpose": "Authorize data providers and configure experiments",
+      "layout": "Connection status/scopes; authorize/revoke; event schema; hypothesis and exposure",
+      "acceptance": "Off by default; no sensitive data; revoke clears connection; P2 experiments separate",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "performance",
+      "title": "Performance & asset inspector",
+      "navigation": "Performance",
+      "purpose": "Inspect theme-owned assets and caches",
+      "layout": "Asset list by owner/handle/bytes; page context; cache clear confirmation; recommendations",
+      "acceptance": "No global purge or arbitrary dequeue; unknown metrics labeled",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "responsive",
+      "title": "Responsive inspector",
+      "navigation": "Performance / Responsive",
+      "purpose": "Detect layout issues on reference contexts",
+      "layout": "Viewport controls; overflow report; evidence screenshot where available; issue navigation",
+      "acceptance": "Cross-origin preview limitations explained; no silent CSS edits",
+      "action_count": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "commerce",
+      "title": "Commerce settings",
+      "navigation": "Commerce",
+      "purpose": "Customize supported WooCommerce output",
+      "layout": "Dependency status; product card editor; preview with sample data; store style settings",
+      "acceptance": "WooCommerce owns pricing/stock/order state; gracefully unavailable without plugin",
+      "action_count": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "starter-library",
+      "title": "Starter site library",
+      "navigation": "Starter Sites",
+      "purpose": "Discover and preview compatible blueprints",
+      "layout": "Filter industry/builder; demo cards; dependency and licensing labels; detail preview",
+      "acceptance": "Unsupported builder demos not offered as installable; previews do not import",
+      "action_count": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "starter-import",
+      "title": "Starter import & recovery",
+      "navigation": "Starter Sites / Import",
+      "purpose": "Perform reviewed, recoverable imports",
+      "layout": "Manifest preview; change summary; explicit import confirmation; job log; resume/rollback",
+      "acceptance": "No unauthorized overwrite; rollback only owned unchanged records; show partial recovery",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy & data controls",
+      "navigation": "Settings / Privacy",
+      "purpose": "Manage consent and data lifecycle",
+      "layout": "Data inventory; local defaults; tracking switches; export redacted diagnostics; cleanup review",
+      "acceptance": "No remote transfer by default; destructive cleanup separately confirmed",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration transfer",
+      "navigation": "Settings / Import & Export",
+      "purpose": "Export and import validated configuration",
+      "layout": "Scope selector; file picker; schema diff; conflicts; apply confirmation",
+      "acceptance": "Reject invalid archives/schema; exclude secrets; use revision guard",
+      "action_count": 4,
+      "status": "proposed"
+    },
+    {
+      "id": "updates",
+      "title": "Staging & update safety",
+      "navigation": "Diagnostics / Updates",
+      "purpose": "Review staging checks and authorized rollback",
+      "layout": "Environment identity; version/change diff; backup evidence; regression comparison; rollback",
+      "acceptance": "No production update disguised as staging; failure recovery explicit",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "agency",
+      "title": "Agency & client controls",
+      "navigation": "Agency",
+      "purpose": "Scope client capabilities and branding",
+      "layout": "Role/capability preview; white label form; preview as role",
+      "acceptance": "No role escalation or hidden required security notices",
+      "action_count": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "ai",
+      "title": "Optional AI tools",
+      "navigation": "Agency / AI",
+      "purpose": "Authorize scoped AI provider and review suggestions",
+      "layout": "Provider/scopes/cost disclosure; request preview; suggestion diff; revoke",
+      "acceptance": "No auto-publish; explicit external transfer; no secrets in logs",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "public-nav",
+      "title": "Public navigation",
+      "navigation": "Frontend / Shell",
+      "purpose": "Navigate accessible website",
+      "layout": "Header, skip link, menu button, mobile drawer, footer",
+      "acceptance": "Keyboard, touch, Escape, focus restoration; no JS-only essential navigation",
+      "action_count": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "public-search",
+      "title": "Public site search",
+      "navigation": "Frontend / Search",
+      "purpose": "Discover public content",
+      "layout": "Search form, results, suggestions, empty and pagination states",
+      "acceptance": "Native GET search fallback; hidden content excluded; rate-limit suggestions",
+      "action_count": 2,
+      "status": "proposed"
+    },
+    {
+      "id": "public-grid",
+      "title": "Public content & interactive blocks",
+      "navigation": "Frontend / Content",
+      "purpose": "Use filters and component controls",
+      "layout": "Grid, pagination, tabs, accordion, carousel pause",
+      "acceptance": "Keyboard accessible, no layout shift, semantic controls",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "public-cro",
+      "title": "Public CTA & campaign",
+      "navigation": "Frontend / Conversion",
+      "purpose": "Offer nonintrusive conversion routes",
+      "layout": "CTA links, dismissal control, accessible modal if used",
+      "acceptance": "Frequency caps and mobile safe area; consent honored",
+      "action_count": 1,
+      "status": "proposed"
+    },
+    {
+      "id": "public-shop",
+      "title": "Public commerce experience",
+      "navigation": "Frontend / Shop",
+      "purpose": "Find and purchase products via WooCommerce",
+      "layout": "Product card, filter, quick view, variation, cart, wishlist, side cart",
+      "acceptance": "Use native session and validation; stock/price authoritative; accessible dialogs",
+      "action_count": 7,
+      "status": "proposed"
+    },
+    {
+      "id": "native-editor",
+      "title": "Native and external builder editor",
+      "navigation": "WordPress / Editor",
+      "purpose": "Edit content using approved existing tools",
+      "layout": "Gutenberg or authorized builder surface; theme preview; native save flow",
+      "acceptance": "No imitation of vendor UI; editor preview parity; support exact tested versions",
+      "action_count": 3,
+      "status": "proposed"
+    },
+    {
+      "id": "runtime",
+      "title": "Runtime/rendering contract",
+      "navigation": "Internal / No admin control",
+      "purpose": "Render frontend and manage lifecycle without fictitious controls",
+      "layout": "Not a screen; expose diagnostic evidence only when authorized",
+      "acceptance": "No duplicated metadata/templates; no unnecessary assets; safe fallback",
+      "action_count": 8,
+      "status": "proposed"
+    },
+    {
+      "id": "engineering",
+      "title": "Engineering quality workflow",
+      "navigation": "Repository / No admin control",
+      "purpose": "Record tests and extension proof",
+      "layout": "CI artifacts, test reports, SDK examples and release evidence",
+      "acceptance": "No fake admin buttons for CLI/QA tasks; evidence tied to commit",
+      "action_count": 6,
+      "status": "proposed"
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "ACT-ADM-001",
+      "requirements": [
+        "REQ-055"
+      ],
+      "priority": "P0",
+      "title": "Open control center",
+      "surface_id": "overview",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "GET /status",
+      "authorization": "edit_theme_options",
+      "input": "Request dashboard",
+      "success": "Read local system state; show only permitted modules",
+      "failure": "No access: deny; unavailable module: explain",
+      "acceptance": "Authorized admin sees current data; subscriber denied",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-ADM-002",
+      "requirements": [
+        "REQ-055"
+      ],
+      "priority": "P0",
+      "title": "Save general settings",
+      "surface_id": "overview",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /settings/general",
+      "authorization": "edit_theme_options",
+      "input": "Site layout preferences and revision",
+      "success": "Validate allowed keys/types; persist new revision",
+      "failure": "Reject invalid or stale values; keep previous settings",
+      "acceptance": "Save and reload; invalid and stale inputs do not mutate",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-ADM-003",
+      "requirements": [
+        "REQ-055"
+      ],
+      "priority": "P0",
+      "title": "Reset settings",
+      "surface_id": "overview",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "POST /settings/reset",
+      "authorization": "edit_theme_options",
+      "input": "Scope and explicit confirmation",
+      "success": "Restore defaults only in selected scope",
+      "failure": "Cancel or invalid scope leaves settings intact",
+      "acceptance": "Reset one scope; unrelated options unchanged",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-ADM-004",
+      "requirements": [
+        "REQ-056"
+      ],
+      "priority": "P0",
+      "title": "Start or skip onboarding",
+      "surface_id": "onboarding",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /onboarding",
+      "authorization": "edit_theme_options",
+      "input": "Start or skip choice",
+      "success": "Persist wizard state without changing content",
+      "failure": "Resume after reload; no forced import",
+      "acceptance": "Skip preserves existing posts and settings",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-ADM-005",
+      "requirements": [
+        "REQ-056"
+      ],
+      "priority": "P0",
+      "title": "Choose site profile",
+      "surface_id": "onboarding",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /onboarding",
+      "authorization": "edit_theme_options",
+      "input": "Industry, design preset, builder preference",
+      "success": "Validate choices; stage settings for preview",
+      "failure": "Unknown choice rejected; no dependency installation",
+      "acceptance": "Select real estate and preview; cancel leaves site unchanged",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-ADM-006",
+      "requirements": [
+        "REQ-056"
+      ],
+      "priority": "P0",
+      "title": "Complete onboarding",
+      "surface_id": "onboarding",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "POST /onboarding/complete",
+      "authorization": "edit_theme_options",
+      "input": "Confirmed settings and revision",
+      "success": "Apply selected settings; mark wizard complete",
+      "failure": "On write failure retain retryable state",
+      "acceptance": "Apply once; retry produces no duplicate objects",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-MOD-001",
+      "requirements": [
+        "REQ-011"
+      ],
+      "priority": "P0",
+      "title": "Enable module",
+      "surface_id": "modules",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /modules/{id}/enable",
+      "authorization": "usxo_manage_modules",
+      "input": "Module ID and revision",
+      "success": "Check dependencies, compatibility and cycles; enable hooks",
+      "failure": "Missing dependencies: no change and explanation",
+      "acceptance": "Enable valid module; incompatible dependency rejected",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-MOD-002",
+      "requirements": [
+        "REQ-011"
+      ],
+      "priority": "P0",
+      "title": "Disable module",
+      "surface_id": "modules",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /modules/{id}/disable",
+      "authorization": "usxo_manage_modules",
+      "input": "Module ID and affected-dependency confirmation",
+      "success": "Disable hooks/assets; retain data",
+      "failure": "Dependent module active: refuse or require explicit cascade",
+      "acceptance": "Disabled module emits no assets; data persists",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-MOD-003",
+      "requirements": [
+        "REQ-011"
+      ],
+      "priority": "P0",
+      "title": "Configure module",
+      "surface_id": "modules",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "PATCH /modules/{id}/config",
+      "authorization": "usxo_manage_modules",
+      "input": "Typed module options",
+      "success": "Validate configuration and save only module scope",
+      "failure": "Invalid value: reject without partial save",
+      "acceptance": "Valid save survives reload; unrelated modules unchanged",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-MOD-004",
+      "requirements": [
+        "REQ-040",
+        "REQ-083"
+      ],
+      "priority": "P1",
+      "title": "Run conflict diagnostics",
+      "surface_id": "compatibility",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /diagnostics/jobs",
+      "authorization": "usxo_manage_modules",
+      "input": "Selected providers and local diagnostic scope",
+      "success": "Return evidence and confidence for potential conflicts",
+      "failure": "Unavailable provider marked unknown; no automatic deactivation",
+      "acceptance": "Duplicate owner fixture reported; plugin remains active",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-001",
+      "requirements": [
+        "REQ-019"
+      ],
+      "priority": "P0",
+      "title": "Set global palette",
+      "surface_id": "design",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /design",
+      "authorization": "edit_theme_options",
+      "input": "Semantic color IDs and valid color values",
+      "success": "Save canonical tokens; regenerate scoped styles",
+      "failure": "Invalid color rejected; retain old token revision",
+      "acceptance": "Frontend and native editor use matching approved color",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-002",
+      "requirements": [
+        "REQ-019",
+        "REQ-021"
+      ],
+      "priority": "P0",
+      "title": "Configure typography",
+      "surface_id": "design",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /design",
+      "authorization": "edit_theme_options",
+      "input": "Family, weight, size, line height",
+      "success": "Validate ranges and available font faces; save tokens",
+      "failure": "Unsupported face uses documented fallback",
+      "acceptance": "Change heading font; body unaffected; no overflow fixture",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-003",
+      "requirements": [
+        "REQ-021"
+      ],
+      "priority": "P0",
+      "title": "Register local font",
+      "surface_id": "design",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "Native media upload + PATCH /design",
+      "authorization": "edit_theme_options",
+      "input": "Allowed font file and metadata",
+      "success": "Validate MIME/signature, size and permission; register local face",
+      "failure": "Reject malformed or prohibited file; clean temp files",
+      "acceptance": "Valid font loads locally; invalid upload denied",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-004",
+      "requirements": [
+        "REQ-020"
+      ],
+      "priority": "P0",
+      "title": "Configure layout widths",
+      "surface_id": "design",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /design",
+      "authorization": "edit_theme_options",
+      "input": "Container max width, spacing, sidebar mode",
+      "success": "Validate bounds and emit responsive CSS",
+      "failure": "Invalid layout value leaves prior CSS active",
+      "acceptance": "Boxed and full-width fixtures render correctly",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-005",
+      "requirements": [
+        "REQ-019",
+        "REQ-020"
+      ],
+      "priority": "P0",
+      "title": "Set responsive tokens",
+      "surface_id": "design",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /design",
+      "authorization": "edit_theme_options",
+      "input": "Breakpoint-specific values",
+      "success": "Validate ordered breakpoints and units; compile overrides",
+      "failure": "Reject overlap/invalid definitions",
+      "acceptance": "Mobile overrides do not change desktop defaults",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-006",
+      "requirements": [
+        "REQ-019"
+      ],
+      "priority": "P0",
+      "title": "Preview design changes",
+      "surface_id": "design",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "Local editor preview",
+      "authorization": "edit_theme_options",
+      "input": "Unsaved valid token patch",
+      "success": "Render isolated preview without publishing",
+      "failure": "Invalid patch flagged; live output unchanged",
+      "acceptance": "Preview then cancel; published CSS remains same",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-007",
+      "requirements": [
+        "REQ-019"
+      ],
+      "priority": "P0",
+      "title": "Export design preset",
+      "surface_id": "design",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "GET /design/export",
+      "authorization": "edit_theme_options",
+      "input": "Selected token groups",
+      "success": "Download versioned configuration without secrets",
+      "failure": "Unsupported group or export error reported",
+      "acceptance": "Export contains schema and allowed tokens only",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-008",
+      "requirements": [
+        "REQ-019",
+        "REQ-017"
+      ],
+      "priority": "P0",
+      "title": "Import design preset",
+      "surface_id": "design",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "POST /design/import",
+      "authorization": "edit_theme_options",
+      "input": "Preset file and confirmed preview",
+      "success": "Validate checksum/schema; apply selected groups reversibly",
+      "failure": "Malformed or stale import refused",
+      "acceptance": "Round-trip preset; invalid file leaves prior config intact",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-009",
+      "requirements": [
+        "REQ-019"
+      ],
+      "priority": "P0",
+      "title": "Restore default design token",
+      "surface_id": "design",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /design",
+      "authorization": "edit_theme_options",
+      "input": "Token ID and expected revision",
+      "success": "Reset selected token and invalidate generated CSS",
+      "failure": "Unknown token rejected",
+      "acceptance": "Reset one color while preserving others",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-010",
+      "requirements": [
+        "REQ-075"
+      ],
+      "priority": "P1",
+      "title": "Preview builder token sync",
+      "surface_id": "sync",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "POST /integrations/{id}/tokens/preview",
+      "authorization": "edit_theme_options + usxo_manage_integrations",
+      "input": "Builder and selected token groups",
+      "success": "Show supported mapping, differences and unmapped values",
+      "failure": "Unsupported mappings reported, not overwritten",
+      "acceptance": "Preview contains mapped and unmapped fixture values",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-011",
+      "requirements": [
+        "REQ-075"
+      ],
+      "priority": "P1",
+      "title": "Apply builder token sync",
+      "surface_id": "sync",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "POST /integrations/{id}/tokens/apply",
+      "authorization": "edit_theme_options + usxo_manage_integrations",
+      "input": "Selected mappings and revision",
+      "success": "Apply supported changes with reversible snapshot",
+      "failure": "Stale or failed adapter write aborts or records recovery",
+      "acceptance": "User override retained unless explicitly chosen",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-012",
+      "requirements": [
+        "REQ-078"
+      ],
+      "priority": "P1",
+      "title": "Save scoped CSS",
+      "surface_id": "design",
+      "actor": "A+CSS",
+      "owner": "Theme",
+      "execution": "PATCH /design/css",
+      "authorization": "edit_theme_options + unfiltered_html where permitted",
+      "input": "Component ID, allowed CSS and scope",
+      "success": "Validate scope; save versioned style; no executable scripts",
+      "failure": "Invalid/unsafe syntax rejected; live CSS retained",
+      "acceptance": "Component CSS does not style unrelated fixture",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-013",
+      "requirements": [
+        "REQ-079"
+      ],
+      "priority": "P1",
+      "title": "Create design snapshot",
+      "surface_id": "snapshots",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /snapshots",
+      "authorization": "edit_theme_options + snapshot scope authorization",
+      "input": "Name and selected scope",
+      "success": "Store bounded versioned settings and supported templates",
+      "failure": "Quota or write error reported",
+      "acceptance": "Snapshot excludes secrets and commerce data",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-014",
+      "requirements": [
+        "REQ-079"
+      ],
+      "priority": "P1",
+      "title": "Preview snapshot restore",
+      "surface_id": "snapshots",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /snapshots/{id}/preview",
+      "authorization": "edit_theme_options + snapshot scope authorization",
+      "input": "Snapshot ID",
+      "success": "Show diff, dependencies and schema compatibility",
+      "failure": "Incompatible snapshot marked non-restorable",
+      "acceptance": "Preview does not change live site",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DES-015",
+      "requirements": [
+        "REQ-079"
+      ],
+      "priority": "P1",
+      "title": "Restore design snapshot",
+      "surface_id": "snapshots",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /snapshots/{id}/restore",
+      "authorization": "edit_theme_options + snapshot scope authorization",
+      "input": "Snapshot ID, scope, revision",
+      "success": "Restore supported configuration; preserve unrelated records",
+      "failure": "Failure triggers recovery journal and retains prior state where possible",
+      "acceptance": "Restore expected palette/layout; unrelated posts unchanged",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-HDR-001",
+      "requirements": [
+        "REQ-022"
+      ],
+      "priority": "P0",
+      "title": "Configure native header",
+      "surface_id": "header",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /design/header",
+      "authorization": "edit_theme_options",
+      "input": "Logo, menu, search/contact visibility",
+      "success": "Validate media/menu IDs; save layout settings",
+      "failure": "Missing menu/media uses safe fallback",
+      "acceptance": "Exactly one accessible header rendered",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-HDR-002",
+      "requirements": [
+        "REQ-022"
+      ],
+      "priority": "P0",
+      "title": "Configure native footer",
+      "surface_id": "header",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /design/footer",
+      "authorization": "edit_theme_options",
+      "input": "Footer columns and content slots",
+      "success": "Validate registered slots; save settings",
+      "failure": "Missing content produces empty accessible layout",
+      "acceptance": "Footer renders once; unrelated header unchanged",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-HDR-003",
+      "requirements": [
+        "REQ-022"
+      ],
+      "priority": "P0",
+      "title": "Open and close mobile menu",
+      "surface_id": "public-nav",
+      "actor": "V",
+      "owner": "Theme",
+      "execution": "Local browser interaction",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Click, keyboard or touch",
+      "success": "Toggle expanded state; manage focus and Escape",
+      "failure": "Without JS expose usable navigation fallback",
+      "acceptance": "Keyboard open/close and focus restoration pass",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-HDR-004",
+      "requirements": [
+        "REQ-022",
+        "REQ-023"
+      ],
+      "priority": "P1",
+      "title": "Arrange header or footer regions",
+      "surface_id": "header",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "PATCH /templates/{id}",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Region order and allowed components",
+      "success": "Validate unique IDs and placement; save draft",
+      "failure": "Invalid region rejected; draft retained",
+      "acceptance": "Reorder via keyboard; draft preview changes only",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-HDR-005",
+      "requirements": [
+        "REQ-022"
+      ],
+      "priority": "P1",
+      "title": "Configure sticky or transparent header",
+      "surface_id": "header",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "PATCH /templates/{id}",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Mode and breakpoint settings",
+      "success": "Apply supported style; reserve layout space",
+      "failure": "Invalid mode fallback to normal",
+      "acceptance": "Scroll fixture without obscured keyboard focus",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-HDR-006",
+      "requirements": [
+        "REQ-023"
+      ],
+      "priority": "P1",
+      "title": "Configure mega menu",
+      "surface_id": "navigation",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "PATCH /design/navigation",
+      "authorization": "edit_theme_options",
+      "input": "Menu item, columns and content links",
+      "success": "Validate hierarchy; save scoped settings",
+      "failure": "Missing menu item rejected",
+      "acceptance": "Keyboard and touch dropdown interactions pass",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-001",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "Create template draft",
+      "surface_id": "template-editor",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "POST /templates",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Location, name and initial content",
+      "success": "Create plugin-owned draft with revision",
+      "failure": "Invalid location or duplicate request handled",
+      "acceptance": "New draft does not appear publicly",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-002",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "Edit template draft",
+      "surface_id": "template-editor",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "PATCH /templates/{id}",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Template ID, content and revision",
+      "success": "Validate block/component schema; save draft revision",
+      "failure": "Conflict returns current revision and no overwrite",
+      "acceptance": "Concurrent edits cause explicit conflict",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-003",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "Duplicate template",
+      "surface_id": "templates",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "POST /templates/{id}/duplicate",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Source ID and new name",
+      "success": "Copy content into independent draft with new IDs",
+      "failure": "Invalid source denied; no partial copy",
+      "acceptance": "Editing duplicate does not mutate source",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-004",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "Save template conditions",
+      "surface_id": "template-editor",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "PATCH /templates/{id}/conditions",
+      "authorization": "usxo_publish_templates + mapped target edit permission",
+      "input": "Typed include/exclude conditions and priority",
+      "success": "Validate target and condition precedence",
+      "failure": "Conflicts reported; prior published rule remains",
+      "acceptance": "Specific include/exclude resolves deterministically",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-005",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "Preview template context",
+      "surface_id": "template-editor",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "POST /templates/{id}/preview",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Template ID, preview post/context",
+      "success": "Render authorized preview without public publish",
+      "failure": "Private context denied to unauthorized actor",
+      "acceptance": "Preview no public change; unauthorized post inaccessible",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-006",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "Publish template",
+      "surface_id": "template-editor",
+      "actor": "P",
+      "owner": "Core",
+      "execution": "POST /templates/{id}/publish",
+      "authorization": "edit_post(target) + mapped publish permission",
+      "input": "Revision and publish confirmation",
+      "success": "Activate one provider per location; invalidate cache",
+      "failure": "Conflict prevents activation; previous output retained",
+      "acceptance": "Single header/footer after publish; failed publish retains old",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-007",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "Unpublish template",
+      "surface_id": "templates",
+      "actor": "P",
+      "owner": "Core",
+      "execution": "POST /templates/{id}/unpublish",
+      "authorization": "edit_post(target) + mapped publish permission",
+      "input": "ID and expected revision",
+      "success": "Remove active assignment; native fallback renders",
+      "failure": "Stale revision rejected",
+      "acceptance": "Unpublish restores native location once",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-008",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "Restore template revision",
+      "surface_id": "template-editor",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "POST /templates/{id}/revisions/{revision}/restore",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Revision ID and draft target",
+      "success": "Create new draft from prior revision",
+      "failure": "Incompatible content fails validation",
+      "acceptance": "Restore draft leaves published version unchanged",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-009",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "Trash template",
+      "surface_id": "templates",
+      "actor": "E+DEL",
+      "owner": "Core",
+      "execution": "DELETE /templates/{id} (trash only)",
+      "authorization": "delete_post(target) + mapped template delete permission",
+      "input": "Template ID and confirmation",
+      "success": "Move to trash; preserve recovery path",
+      "failure": "Active dependency blocks deletion",
+      "acceptance": "Trash does not remove unrelated content",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-GRD-001",
+      "requirements": [
+        "REQ-025"
+      ],
+      "priority": "P1",
+      "title": "Configure loop query",
+      "surface_id": "grid",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "PATCH /templates/{id}",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Allowed post type, terms, order and page size",
+      "success": "Validate public visibility and bounded query",
+      "failure": "Invalid fields rejected; no raw SQL",
+      "acceptance": "Private posts excluded; query page size bounded",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-GRD-002",
+      "requirements": [
+        "REQ-025"
+      ],
+      "priority": "P1",
+      "title": "Edit grid card layout",
+      "surface_id": "grid",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "PATCH /templates/{id}",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Component positions and field bindings",
+      "success": "Validate schema; save reusable card draft",
+      "failure": "Invalid binding produces safe fallback",
+      "acceptance": "Card output reflects authorized mapped fields",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-GRD-003",
+      "requirements": [
+        "REQ-025"
+      ],
+      "priority": "P1",
+      "title": "Filter and paginate grid",
+      "surface_id": "public-grid",
+      "actor": "V",
+      "owner": "Core",
+      "execution": "Native paginated public query",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Allowed filter values and page number",
+      "success": "Return accessible bounded results and crawlable pagination",
+      "failure": "Invalid filter returns safe empty/error state",
+      "acceptance": "Filter, back navigation and no-JS pagination work",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DYN-001",
+      "requirements": [
+        "REQ-026",
+        "REQ-038"
+      ],
+      "priority": "P1",
+      "title": "Bind dynamic field",
+      "surface_id": "dynamic",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "PATCH /templates/{id}",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Field ID, source, format and fallback",
+      "success": "Validate allowlist; resolve typed value at render",
+      "failure": "Private/unsupported field denied; fallback shown",
+      "acceptance": "Public field appears; hidden metadata not exposed",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DYN-002",
+      "requirements": [
+        "REQ-026"
+      ],
+      "priority": "P1",
+      "title": "Preview dynamic binding",
+      "surface_id": "dynamic",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "POST /templates/{id}/preview",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Binding and preview object",
+      "success": "Render escaped preview for permitted data",
+      "failure": "Missing field uses fallback",
+      "acceptance": "HTML payload escaped; private context denied",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CMP-001",
+      "requirements": [
+        "REQ-027"
+      ],
+      "priority": "P0",
+      "title": "Insert native pattern",
+      "surface_id": "components",
+      "actor": "E",
+      "owner": "Theme / WP editor",
+      "execution": "Native block editor",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Pattern ID and insert position",
+      "success": "Insert standard editable block content",
+      "failure": "Unknown pattern leaves editor unchanged",
+      "acceptance": "Pattern persists after theme switch where core blocks used",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CMP-002",
+      "requirements": [
+        "REQ-027"
+      ],
+      "priority": "P1",
+      "title": "Configure accordion or tabs",
+      "surface_id": "components",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "Native block editor",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Labels, content and default state",
+      "success": "Validate component schema; render accessible markup",
+      "failure": "Invalid configuration rejected",
+      "acceptance": "Keyboard navigation, focus and fallback work",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CMP-003",
+      "requirements": [
+        "REQ-027"
+      ],
+      "priority": "P1",
+      "title": "Operate component controls",
+      "surface_id": "public-grid",
+      "actor": "V",
+      "owner": "Core",
+      "execution": "Local browser interaction",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Click, touch or keyboard",
+      "success": "Update expanded/selected state and ARIA",
+      "failure": "No JS: content remains accessible",
+      "acceptance": "Tabs/accordion keyboard interaction verified",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-MOT-001",
+      "requirements": [
+        "REQ-028"
+      ],
+      "priority": "P1",
+      "title": "Configure motion effect",
+      "surface_id": "motion",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "Native block editor",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Effect ID, timing and target",
+      "success": "Validate limits; enqueue only used assets",
+      "failure": "Unknown effect skipped; reduced-motion fallback",
+      "acceptance": "Motion disabled or reduced motion leaves content visible",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-MOT-002",
+      "requirements": [
+        "REQ-028"
+      ],
+      "priority": "P1",
+      "title": "Pause carousel motion",
+      "surface_id": "public-grid",
+      "actor": "V",
+      "owner": "Core",
+      "execution": "Local browser interaction",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Pause, resume or focus interaction",
+      "success": "Respect user pause and reduced motion preferences",
+      "failure": "Failed JS exposes readable static content",
+      "acceptance": "Keyboard pause; no automatic resume on focus alone",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-001",
+      "requirements": [
+        "REQ-031",
+        "REQ-074"
+      ],
+      "priority": "P0",
+      "title": "Refresh adapter inventory",
+      "surface_id": "integrations",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "GET /integrations",
+      "authorization": "usxo_manage_integrations or native editor permission",
+      "input": "Local scan request",
+      "success": "Detect installed/active versions and capabilities",
+      "failure": "Unknown versions stay unverified",
+      "acceptance": "Unknown version produces no fatal error or false certification",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-002",
+      "requirements": [
+        "REQ-031",
+        "REQ-074"
+      ],
+      "priority": "P0",
+      "title": "Select builder preference",
+      "surface_id": "integrations",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "PATCH /integrations/preference",
+      "authorization": "usxo_manage_integrations or native editor permission",
+      "input": "Builder ID and desired style mode",
+      "success": "Save preference without converting content",
+      "failure": "Unavailable builder rejected with native fallback",
+      "acceptance": "Change preference; original builder content retained",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-003",
+      "requirements": [
+        "REQ-014",
+        "REQ-074"
+      ],
+      "priority": "P0",
+      "title": "Resolve template owner",
+      "surface_id": "runtime",
+      "actor": "SYS",
+      "owner": "Theme/Core adapter",
+      "execution": "Internal template resolver",
+      "authorization": "Internal trusted hook; no public write route",
+      "input": "Location and request context",
+      "success": "Choose explicit compatible owner or native fallback",
+      "failure": "Unavailable owner falls back safely",
+      "acceptance": "Native, canvas and builder pages have expected landmarks",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-004",
+      "requirements": [
+        "REQ-032"
+      ],
+      "priority": "P0",
+      "title": "Edit and render Gutenberg page",
+      "surface_id": "native-editor",
+      "actor": "E",
+      "owner": "Theme / native builder",
+      "execution": "Native block editor/render",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Standard block content and alignment",
+      "success": "Respect theme.json and editor styles",
+      "failure": "Unsupported style falls back without deleting content",
+      "acceptance": "Save/preview/publish blocks; editor/frontend parity checked",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-005",
+      "requirements": [
+        "REQ-033"
+      ],
+      "priority": "P0",
+      "title": "Render Elementor Free page",
+      "surface_id": "native-editor",
+      "actor": "E",
+      "owner": "Theme / native builder",
+      "execution": "Native Elementor editor/render",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Builder page and supported layout",
+      "success": "Honor content and canvas/full width contracts",
+      "failure": "Missing adapter falls back without modifying stored content",
+      "acceptance": "Editor save and public render fixture passes",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-006",
+      "requirements": [
+        "REQ-033"
+      ],
+      "priority": "P1",
+      "title": "Assign Elementor Pro location",
+      "surface_id": "integrations",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "Native Elementor locations + adapter",
+      "authorization": "usxo_manage_integrations or native editor permission",
+      "input": "Location and template selection via supported interface",
+      "success": "Respect Pro ownership and fallback",
+      "failure": "Missing license/access marked blocked; no proprietary bundle",
+      "acceptance": "Header ownership correct with and without assignment",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-007",
+      "requirements": [
+        "REQ-034"
+      ],
+      "priority": "P0",
+      "title": "Render WPBakery page",
+      "surface_id": "native-editor",
+      "actor": "E",
+      "owner": "Theme / native builder",
+      "execution": "Native WPBakery editor/render",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Builder content and row layout",
+      "success": "Render existing shortcode content using supported integration",
+      "failure": "Absent licensed environment: unverified; no data rewrite",
+      "acceptance": "Licensed editor/save/preview fixture passes",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-008",
+      "requirements": [
+        "REQ-035"
+      ],
+      "priority": "P1",
+      "title": "Inspect additional builder support",
+      "surface_id": "integrations",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "GET /integrations/{id}",
+      "authorization": "usxo_manage_integrations or native editor permission",
+      "input": "Builder ID and version",
+      "success": "Report capabilities and limitations",
+      "failure": "Unknown or theme-replacing builder not falsely certified",
+      "acceptance": "Bricks direct coexistence reported unsupported",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-009",
+      "requirements": [
+        "REQ-036"
+      ],
+      "priority": "P0",
+      "title": "Resolve SEO provider ownership",
+      "surface_id": "runtime",
+      "actor": "SYS",
+      "owner": "Theme/Core adapter",
+      "execution": "Internal SEO resolver",
+      "authorization": "Internal trusted hook; no public write route",
+      "input": "Title, metadata, canonical, schema and breadcrumb context",
+      "success": "Delegate to supported owner; avoid duplicate theme output",
+      "failure": "Ambiguous ownership warns; no destructive changes",
+      "acceptance": "Each representative SEO plugin tested separately for duplicates",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-010",
+      "requirements": [
+        "REQ-037"
+      ],
+      "priority": "P1",
+      "title": "Connect form style adapter",
+      "surface_id": "integrations",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "PATCH /integrations/{id}/config",
+      "authorization": "usxo_manage_integrations or native editor permission",
+      "input": "Form ID and style preset",
+      "success": "Apply scoped styles without changing submission security",
+      "failure": "Missing form/plugin gives actionable message",
+      "acceptance": "Valid form submission stays plugin-owned",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-011",
+      "requirements": [
+        "REQ-038"
+      ],
+      "priority": "P1",
+      "title": "Register field or industry adapter",
+      "surface_id": "integrations",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "PATCH /integrations/{id}/config",
+      "authorization": "usxo_manage_integrations or native editor permission",
+      "input": "Provider ID and versioned capability map",
+      "success": "Expose approved public fields and layouts",
+      "failure": "Unknown mapping stays unavailable",
+      "acceptance": "Provider deactivation preserves original data",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-012",
+      "requirements": [
+        "REQ-039"
+      ],
+      "priority": "P0",
+      "title": "Respect cache and security integration",
+      "surface_id": "runtime",
+      "actor": "SYS",
+      "owner": "Theme/Core adapter",
+      "execution": "Internal lifecycle hooks",
+      "authorization": "Internal trusted hook; no public write route",
+      "input": "Request context and declared hooks",
+      "success": "Avoid competing redirects/minification/cache behavior",
+      "failure": "Unsupported combination documented, not forced",
+      "acceptance": "Cache and security fixture retains expected behavior",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-001",
+      "requirements": [
+        "REQ-041",
+        "REQ-073"
+      ],
+      "priority": "P1",
+      "title": "Run page audit",
+      "surface_id": "audit-list",
+      "actor": "E",
+      "owner": "SXO",
+      "execution": "POST /audits",
+      "authorization": "usxo_run_audits + edit_post(target) + job access",
+      "input": "Page ID and selected checks",
+      "success": "Queue bounded local diagnostics with evidence and freshness",
+      "failure": "Failed check marked unknown/error; no page mutation",
+      "acceptance": "Seeded missing alt and broken heading findings reported",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-002",
+      "requirements": [
+        "REQ-041",
+        "REQ-073"
+      ],
+      "priority": "P1",
+      "title": "View audit finding",
+      "surface_id": "audit-report",
+      "actor": "E",
+      "owner": "SXO",
+      "execution": "GET /audits/{id}/findings/{finding}",
+      "authorization": "usxo_run_audits + edit_post(target) + job access",
+      "input": "Finding ID",
+      "success": "Show affected page, severity, confidence and remedy",
+      "failure": "Missing result shows rerun guidance",
+      "acceptance": "Finding links to relevant authorized editor context",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-003",
+      "requirements": [
+        "REQ-041"
+      ],
+      "priority": "P1",
+      "title": "Recheck resolved finding",
+      "surface_id": "audit-report",
+      "actor": "E",
+      "owner": "SXO",
+      "execution": "POST /audits/{id}/recheck",
+      "authorization": "usxo_run_audits + edit_post(target) + job access",
+      "input": "Check ID and page revision",
+      "success": "Rerun selected rule; retain old evidence history",
+      "failure": "Unavailable inputs remain unknown",
+      "acceptance": "Corrected fixture clears issue; missing inputs do not pass",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-004",
+      "requirements": [
+        "REQ-042"
+      ],
+      "priority": "P0",
+      "title": "Render search-safe native page",
+      "surface_id": "runtime",
+      "actor": "SYS",
+      "owner": "Theme",
+      "execution": "Internal template render",
+      "authorization": "Internal trusted hook; no public write route",
+      "input": "WordPress query context",
+      "success": "Emit semantic landmarks, correct status and crawlable links",
+      "failure": "Missing post uses native 404; no fabricated canonical",
+      "acceptance": "404 status, heading and navigation fixtures pass",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-005",
+      "requirements": [
+        "REQ-042"
+      ],
+      "priority": "P1",
+      "title": "Inspect indexability",
+      "surface_id": "seo",
+      "actor": "E",
+      "owner": "SXO",
+      "execution": "GET /audits/{id}/findings",
+      "authorization": "usxo_run_audits + edit_post(target) + job access",
+      "input": "URL within approved local scope",
+      "success": "Report observed status, robots, canonical and limitations",
+      "failure": "Network or auth issue marked unknown; no noindex write",
+      "acceptance": "Seeded noindex flagged; actual settings unchanged",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-006",
+      "requirements": [
+        "REQ-043"
+      ],
+      "priority": "P1",
+      "title": "Select structured data provider",
+      "surface_id": "seo",
+      "actor": "A",
+      "owner": "SXO",
+      "execution": "PATCH /sxo/providers",
+      "authorization": "usxo_manage_sxo",
+      "input": "Entity type and supported provider choice",
+      "success": "Save explicit ownership and suppress duplicate theme markup",
+      "failure": "Ambiguous ownership prevents activation",
+      "acceptance": "One owner for supported entity; no fabricated review schema",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-007",
+      "requirements": [
+        "REQ-044"
+      ],
+      "priority": "P0",
+      "title": "Submit native search",
+      "surface_id": "public-search",
+      "actor": "V",
+      "owner": "Theme",
+      "execution": "Native WP search GET",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Bounded query text",
+      "success": "Return server-rendered public search results",
+      "failure": "Empty query handled; escaped output",
+      "acceptance": "Search works without JS; private posts excluded",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-008",
+      "requirements": [
+        "REQ-044"
+      ],
+      "priority": "P1",
+      "title": "Request live search suggestions",
+      "surface_id": "public-search",
+      "actor": "V",
+      "owner": "SXO",
+      "execution": "GET /search/suggestions",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Bounded query, approved content type",
+      "success": "Debounce/rate-limit and return public matches",
+      "failure": "Invalid/rate-limited input shows safe state",
+      "acceptance": "Injection test safe; keyboard selection accessible",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-009",
+      "requirements": [
+        "REQ-045"
+      ],
+      "priority": "P1",
+      "title": "Start internal link scan",
+      "surface_id": "seo",
+      "actor": "A",
+      "owner": "SXO",
+      "execution": "POST /link-scans",
+      "authorization": "usxo_manage_sxo",
+      "input": "Site-local scope and approved crawl limit",
+      "success": "Queue bounded scan; store evidence and progress",
+      "failure": "Timeout or prohibited URL produces unknown",
+      "acceptance": "Broken-link fixture reported; no external private network scan",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-010",
+      "requirements": [
+        "REQ-045"
+      ],
+      "priority": "P1",
+      "title": "Review linking suggestions",
+      "surface_id": "seo",
+      "actor": "E",
+      "owner": "SXO",
+      "execution": "GET /link-scans/{id}/findings",
+      "authorization": "usxo_run_audits + edit_post(target) + job access",
+      "input": "Suggestion ID",
+      "success": "Show contextual candidate; do not auto-insert",
+      "failure": "Stale target marked unavailable",
+      "acceptance": "No link added without explicit editor action",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-011",
+      "requirements": [
+        "REQ-046"
+      ],
+      "priority": "P1",
+      "title": "Insert answer or source block",
+      "surface_id": "components",
+      "actor": "E",
+      "owner": "SXO",
+      "execution": "Native block editor",
+      "authorization": "usxo_run_audits + edit_post(target) + job access",
+      "input": "Visible answer and source metadata",
+      "success": "Save user-authored content in accessible block",
+      "failure": "Invalid URL/markup rejected or sanitized",
+      "acceptance": "Content readable without AI or JS",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-012",
+      "requirements": [
+        "REQ-081"
+      ],
+      "priority": "P1",
+      "title": "Review pre-publish advisory",
+      "surface_id": "publish",
+      "actor": "P",
+      "owner": "SXO",
+      "execution": "GET /audits/{id}/findings",
+      "authorization": "edit_post(target) + mapped publish permission",
+      "input": "Draft ID and requested publish",
+      "success": "Display warnings; allow editorial override by default",
+      "failure": "Stale/missing check marked unknown; no synchronous crawl",
+      "acceptance": "Warnings shown; authorized publisher may continue",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CRO-001",
+      "requirements": [
+        "REQ-047",
+        "REQ-080"
+      ],
+      "priority": "P1",
+      "title": "Create CTA placement",
+      "surface_id": "conversion",
+      "actor": "E",
+      "owner": "SXO",
+      "execution": "Native block/template editor",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "CTA text, destination and condition",
+      "success": "Validate safe URL and accessible placement; save draft",
+      "failure": "Invalid destination or condition rejected",
+      "acceptance": "CTA visible in intended context and keyboard accessible",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CRO-002",
+      "requirements": [
+        "REQ-047"
+      ],
+      "priority": "P1",
+      "title": "Configure announcement or popup",
+      "surface_id": "conversion",
+      "actor": "E",
+      "owner": "SXO",
+      "execution": "Native block/template editor",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Content, trigger, frequency and dismissal",
+      "success": "Validate bounded settings and accessible behavior",
+      "failure": "Invalid trigger rejected; no intrusive forced popup",
+      "acceptance": "Escape, focus restoration and frequency cap pass",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CRO-003",
+      "requirements": [
+        "REQ-047"
+      ],
+      "priority": "P1",
+      "title": "Dismiss popup or announcement",
+      "surface_id": "public-cro",
+      "actor": "V",
+      "owner": "SXO",
+      "execution": "Local browser interaction",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Close button or Escape",
+      "success": "Dismiss and respect configured local state",
+      "failure": "Storage unavailable: maintain session fallback",
+      "acceptance": "Close works without forced consent or signup",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CRO-004",
+      "requirements": [
+        "REQ-080",
+        "REQ-048"
+      ],
+      "priority": "P1",
+      "title": "Map conversion events",
+      "surface_id": "conversion",
+      "actor": "A",
+      "owner": "SXO",
+      "execution": "PATCH /analytics/events",
+      "authorization": "usxo_manage_sxo",
+      "input": "Event names and approved non-sensitive parameters",
+      "success": "Validate allowlist and deduplication key",
+      "failure": "Missing consent/provider means no event sent",
+      "acceptance": "Lead flow works with tracking off; PII fields excluded",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CRO-005",
+      "requirements": [
+        "REQ-048"
+      ],
+      "priority": "P2",
+      "title": "Configure experiment",
+      "surface_id": "analytics",
+      "actor": "A",
+      "owner": "SXO",
+      "execution": "POST /experiments",
+      "authorization": "usxo_manage_sxo",
+      "input": "Hypothesis, variants, exposure and stop rule",
+      "success": "Validate design and store experiment draft",
+      "failure": "Incomplete experiment cannot start",
+      "acceptance": "Experiment has reproducible variant assignment and opt-out",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-PERF-001",
+      "requirements": [
+        "REQ-049",
+        "REQ-076"
+      ],
+      "priority": "P0",
+      "title": "Inspect theme assets",
+      "surface_id": "performance",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "GET /performance/assets",
+      "authorization": "edit_theme_options",
+      "input": "Page ID and asset diagnostic request",
+      "success": "Show theme handles/dependencies, measured or unknown bytes",
+      "failure": "Unmeasured values labeled unknown; vendor assets separated",
+      "acceptance": "Fixture inventory matches enqueued handles",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-PERF-002",
+      "requirements": [
+        "REQ-049"
+      ],
+      "priority": "P0",
+      "title": "Load conditional assets",
+      "surface_id": "runtime",
+      "actor": "SYS",
+      "owner": "Theme",
+      "execution": "Internal enqueue hooks",
+      "authorization": "Internal trusted hook; no public write route",
+      "input": "Active modules and used components",
+      "success": "Enqueue required dependency graph only",
+      "failure": "Missing optional component uses safe fallback",
+      "acceptance": "Disabled module assets absent; required dependency retained",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-PERF-003",
+      "requirements": [
+        "REQ-050"
+      ],
+      "priority": "P0",
+      "title": "Render responsive media",
+      "surface_id": "runtime",
+      "actor": "SYS",
+      "owner": "Theme",
+      "execution": "Internal media render",
+      "authorization": "Internal trusted hook; no public write route",
+      "input": "Attachment, size and rendering context",
+      "success": "Use intrinsic dimensions/srcset; avoid lazy confirmed LCP image",
+      "failure": "Missing media yields safe fallback",
+      "acceptance": "Hero and gallery fixture attributes validated",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-PERF-004",
+      "requirements": [
+        "REQ-051"
+      ],
+      "priority": "P0",
+      "title": "Clear theme-owned derived cache",
+      "surface_id": "performance",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "POST /performance/cache/clear",
+      "authorization": "edit_theme_options",
+      "input": "Allowed cache namespace and confirmation",
+      "success": "Invalidate only theme-owned derived values",
+      "failure": "Cache failure reported; no whole-site purge by default",
+      "acceptance": "Theme cache cleared; plugin cache untouched",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-PERF-005",
+      "requirements": [
+        "REQ-052"
+      ],
+      "priority": "P0",
+      "title": "Record benchmark run",
+      "surface_id": "engineering",
+      "actor": "QA",
+      "owner": "Repository",
+      "execution": "Repository benchmark runner",
+      "authorization": "Repository QA authorization; no WP write endpoint",
+      "input": "Raw run reports and environment manifest",
+      "success": "Store evidence; calculate agreed median and budgets",
+      "failure": "Missing/invalid runs marked incomplete",
+      "acceptance": "Five valid runs reproducibly produce median; no field INP from TBT",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-PERF-006",
+      "requirements": [
+        "REQ-077"
+      ],
+      "priority": "P1",
+      "title": "Run responsive inspection",
+      "surface_id": "responsive",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "POST /diagnostics/jobs",
+      "authorization": "edit_theme_options",
+      "input": "Page, viewports and allowed origin",
+      "success": "Report heuristic overflow/clipping evidence",
+      "failure": "Private content not sent remotely by default; failed viewport unknown",
+      "acceptance": "Overflow fixture detected; intended scroll distinguished",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-COM-001",
+      "requirements": [
+        "REQ-053"
+      ],
+      "priority": "P0",
+      "title": "Render native WooCommerce layouts",
+      "surface_id": "runtime",
+      "actor": "SYS",
+      "owner": "Theme / WooCommerce",
+      "execution": "Native WooCommerce templates",
+      "authorization": "Internal trusted hook; no public write route",
+      "input": "Shop/product/cart/checkout context",
+      "success": "Use WooCommerce hooks and native transaction behavior",
+      "failure": "Inactive plugin leaves theme functional",
+      "acceptance": "Native shop/product/cart/checkout smoke fixtures pass",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-COM-002",
+      "requirements": [
+        "REQ-054"
+      ],
+      "priority": "P1",
+      "title": "Configure product card",
+      "surface_id": "commerce",
+      "actor": "E",
+      "owner": "Commerce / WooCommerce",
+      "execution": "Native block/template editor",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Allowed card fields and layout",
+      "success": "Save presentation configuration; use live product data",
+      "failure": "Invalid field rejected; unavailable product safe fallback",
+      "acceptance": "Price and stock match WooCommerce fixture",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-COM-003",
+      "requirements": [
+        "REQ-054"
+      ],
+      "priority": "P1",
+      "title": "Select variation or swatch",
+      "surface_id": "public-shop",
+      "actor": "V",
+      "owner": "Commerce / WooCommerce",
+      "execution": "Native WooCommerce variation flow",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Allowed variation attributes",
+      "success": "Use WooCommerce variation resolution",
+      "failure": "Invalid/out-of-stock combination cannot be purchased",
+      "acceptance": "Correct variation price and availability displayed",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-COM-004",
+      "requirements": [
+        "REQ-054"
+      ],
+      "priority": "P1",
+      "title": "Open product quick view",
+      "surface_id": "public-shop",
+      "actor": "V",
+      "owner": "Commerce / WooCommerce",
+      "execution": "GET /commerce/products/{id}/quick-view",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Product ID",
+      "success": "Show accessible dialog with public product information",
+      "failure": "Unavailable product returns safe state",
+      "acceptance": "Focus restore on close; private product denied",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-COM-005",
+      "requirements": [
+        "REQ-054"
+      ],
+      "priority": "P1",
+      "title": "Filter products",
+      "surface_id": "public-shop",
+      "actor": "V",
+      "owner": "Commerce / WooCommerce",
+      "execution": "Native WooCommerce query / filters",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Approved terms and sort order",
+      "success": "Query bounded public products",
+      "failure": "Invalid filter safe fallback",
+      "acceptance": "Result count and pagination consistent",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-COM-006",
+      "requirements": [
+        "REQ-054"
+      ],
+      "priority": "P1",
+      "title": "Add product to cart",
+      "surface_id": "public-shop",
+      "actor": "V",
+      "owner": "Commerce / WooCommerce",
+      "execution": "Native WooCommerce cart flow",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Product/variation and quantity",
+      "success": "Delegate authoritative validation and cart mutation to WooCommerce",
+      "failure": "Stock or validation failure no false success",
+      "acceptance": "Valid cart update; invalid quantity rejected",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-COM-007",
+      "requirements": [
+        "REQ-054"
+      ],
+      "priority": "P1",
+      "title": "Update or remove cart item",
+      "surface_id": "public-shop",
+      "actor": "V",
+      "owner": "Commerce / WooCommerce",
+      "execution": "Native WooCommerce cart flow",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Cart item key and quantity or removal",
+      "success": "Delegate native cart validation and totals",
+      "failure": "Stale/invalid item returns current cart",
+      "acceptance": "Session isolation and total recalculation pass",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-COM-008",
+      "requirements": [
+        "REQ-054"
+      ],
+      "priority": "P1",
+      "title": "Manage wishlist or comparison",
+      "surface_id": "public-shop",
+      "actor": "V",
+      "owner": "Commerce / WooCommerce",
+      "execution": "GET/POST/DELETE /commerce/wishlist/{id?} (separate registered paths)",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Public product ID and action",
+      "success": "Update bounded session/account list with appropriate ownership",
+      "failure": "Invalid product rejected; no cross-user access",
+      "acceptance": "Add/remove and isolation verified",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-COM-009",
+      "requirements": [
+        "REQ-054"
+      ],
+      "priority": "P1",
+      "title": "Use sticky add-to-cart or side cart",
+      "surface_id": "public-shop",
+      "actor": "V",
+      "owner": "Commerce / WooCommerce",
+      "execution": "Native WooCommerce cart + local UI",
+      "authorization": "Public allowlisted content or own session; no admin capability",
+      "input": "Valid item and standard cart action",
+      "success": "Reuse native cart flow; announce updates accessibly",
+      "failure": "Errors visible without navigation trap",
+      "acceptance": "Keyboard, mobile and out-of-stock fixtures pass",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-STR-001",
+      "requirements": [
+        "REQ-057",
+        "REQ-082"
+      ],
+      "priority": "P1",
+      "title": "Preview starter site",
+      "surface_id": "starter-library",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /imports/preview",
+      "authorization": "usxo_import_sites",
+      "input": "Blueprint ID and builder choice",
+      "success": "Validate dependencies, schema, licensing and list changes",
+      "failure": "Missing dependencies reported; no writes",
+      "acceptance": "Dry-run does not create posts/media/settings",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-STR-002",
+      "requirements": [
+        "REQ-057",
+        "REQ-082"
+      ],
+      "priority": "P1",
+      "title": "Import starter site",
+      "surface_id": "starter-import",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /imports",
+      "authorization": "usxo_import_sites",
+      "input": "Manifest hash, confirmed scope and idempotency key",
+      "success": "Create tracked artifacts through journaled operations",
+      "failure": "Pause on failure; report recovery; no unrelated overwrite",
+      "acceptance": "Replay creates no duplicates; existing content unchanged",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-STR-003",
+      "requirements": [
+        "REQ-057"
+      ],
+      "priority": "P1",
+      "title": "Resume interrupted import",
+      "surface_id": "starter-import",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /imports/{id}/resume",
+      "authorization": "usxo_import_sites",
+      "input": "Job ID and authorization",
+      "success": "Resume only unfinished journal entries",
+      "failure": "Incompatible state blocked with guidance",
+      "acceptance": "Interrupted job resumes without duplicate artifacts",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-STR-004",
+      "requirements": [
+        "REQ-057"
+      ],
+      "priority": "P1",
+      "title": "Rollback starter import",
+      "surface_id": "starter-import",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "POST /imports/{id}/rollback",
+      "authorization": "usxo_import_sites",
+      "input": "Job ID and confirmation",
+      "success": "Remove/revert only unchanged owned artifacts; flag edits",
+      "failure": "Changed or shared objects retained for manual review",
+      "acceptance": "Unrelated and subsequently edited content preserved",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-STR-005",
+      "requirements": [
+        "REQ-057"
+      ],
+      "priority": "P1",
+      "title": "Export supported starter config",
+      "surface_id": "configuration",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "GET /imports/export",
+      "authorization": "usxo_import_sites",
+      "input": "Selected templates/settings",
+      "success": "Build versioned manifest without secrets/private records",
+      "failure": "Unlicensed or unsupported assets excluded with report",
+      "acceptance": "Archive contains expected manifest and no private data",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-STR-006",
+      "requirements": [
+        "REQ-058"
+      ],
+      "priority": "P1",
+      "title": "Filter starter library",
+      "surface_id": "starter-library",
+      "actor": "A",
+      "owner": "Core",
+      "execution": "GET /starters",
+      "authorization": "usxo_import_sites",
+      "input": "Industry and builder filters",
+      "success": "Show compatible templates and dependency status",
+      "failure": "No match displays meaningful empty state",
+      "acceptance": "Real estate filter excludes incompatible builder demos",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SEC-001",
+      "requirements": [
+        "REQ-062"
+      ],
+      "priority": "P0",
+      "title": "Configure privacy preferences",
+      "surface_id": "privacy",
+      "actor": "A",
+      "owner": "Owning package",
+      "execution": "PATCH /privacy",
+      "authorization": "usxo_manage_privacy",
+      "input": "Explicit local/remote and telemetry choices",
+      "success": "Persist consent; default remote features off",
+      "failure": "Invalid preference rejected; no silent opt-in",
+      "acceptance": "Fresh install sends no telemetry",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SEC-002",
+      "requirements": [
+        "REQ-062"
+      ],
+      "priority": "P1",
+      "title": "Export redacted diagnostics",
+      "surface_id": "privacy",
+      "actor": "A",
+      "owner": "Owning package",
+      "execution": "GET /diagnostics/export",
+      "authorization": "usxo_export_diagnostics",
+      "input": "Scope and confirmation",
+      "success": "Generate local sanitized report",
+      "failure": "Redaction failure blocks export",
+      "acceptance": "Seeded token, email and sensitive fields excluded",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SEC-003",
+      "requirements": [
+        "REQ-062"
+      ],
+      "priority": "P1",
+      "title": "Request plugin data cleanup",
+      "surface_id": "privacy",
+      "actor": "A",
+      "owner": "Owning package",
+      "execution": "POST /privacy/cleanup",
+      "authorization": "usxo_manage_privacy",
+      "input": "Explicit owned-data scope and confirmation",
+      "success": "Remove only authorized plugin data; preserve core records",
+      "failure": "Unclear ownership or stale state blocks removal",
+      "acceptance": "Unrelated posts, users and orders remain intact",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-UPD-001",
+      "requirements": [
+        "REQ-068",
+        "REQ-084"
+      ],
+      "priority": "P2",
+      "title": "Run staging regression check",
+      "surface_id": "updates",
+      "actor": "A",
+      "owner": "Core optional staging",
+      "execution": "POST /staging/jobs",
+      "authorization": "usxo_manage_updates",
+      "input": "Approved update candidate and fixture suite",
+      "success": "Compare pre/post smoke tests and screenshots",
+      "failure": "Missing backup/baseline blocks update step; regressions flagged",
+      "acceptance": "Seeded visual regression detected and logged",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-UPD-002",
+      "requirements": [
+        "REQ-068",
+        "REQ-084"
+      ],
+      "priority": "P2",
+      "title": "Authorize staging update",
+      "surface_id": "updates",
+      "actor": "A",
+      "owner": "Core optional staging",
+      "execution": "POST /staging/{id}/authorize-update",
+      "authorization": "usxo_manage_updates",
+      "input": "Exact package/version and confirmation",
+      "success": "Use authorized update mechanism on staging only",
+      "failure": "Version mismatch or failed verification blocks update",
+      "acceptance": "Production unchanged; staging outcome recorded",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-UPD-003",
+      "requirements": [
+        "REQ-068",
+        "REQ-084"
+      ],
+      "priority": "P2",
+      "title": "Request rollback",
+      "surface_id": "updates",
+      "actor": "A",
+      "owner": "Core optional staging",
+      "execution": "POST /staging/{id}/rollback",
+      "authorization": "usxo_manage_updates",
+      "input": "Target version, backup and scope",
+      "success": "Restore compatible package/data through approved procedure",
+      "failure": "Incompatible schema blocks unsafe rollback",
+      "acceptance": "Fixture restore returns prior state; incompatible case blocked",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-AGY-001",
+      "requirements": [
+        "REQ-059"
+      ],
+      "priority": "P2",
+      "title": "Configure white label",
+      "surface_id": "agency",
+      "actor": "A",
+      "owner": "Core optional agency",
+      "execution": "PATCH /agency/branding",
+      "authorization": "usxo_manage_agency",
+      "input": "Allowed brand name, logo and labels",
+      "success": "Update permitted display strings; preserve required notices",
+      "failure": "Disallowed notice hiding rejected",
+      "acceptance": "Admin/security notices remain visible",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-AGY-002",
+      "requirements": [
+        "REQ-059"
+      ],
+      "priority": "P2",
+      "title": "Configure client mode",
+      "surface_id": "agency",
+      "actor": "A",
+      "owner": "Core optional agency",
+      "execution": "PATCH /agency/client-mode",
+      "authorization": "usxo_manage_agency",
+      "input": "Role and allowed feature visibility",
+      "success": "Restrict UI within existing capabilities; never grant privilege",
+      "failure": "Invalid capability expansion rejected",
+      "acceptance": "Client cannot access restricted controls or API",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-AGY-003",
+      "requirements": [
+        "REQ-060"
+      ],
+      "priority": "P2",
+      "title": "Connect optional AI provider",
+      "surface_id": "ai",
+      "actor": "A",
+      "owner": "Core optional agency",
+      "execution": "POST /ai/connections",
+      "authorization": "usxo_manage_agency",
+      "input": "Credentials via protected storage, scope and consent",
+      "success": "Validate connection; store only necessary protected config",
+      "failure": "Failed auth no secret exposure; no default external transfer",
+      "acceptance": "Logs redacted; theme works when disconnected",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-AGY-004",
+      "requirements": [
+        "REQ-060"
+      ],
+      "priority": "P2",
+      "title": "Request AI design suggestion",
+      "surface_id": "ai",
+      "actor": "E",
+      "owner": "Core optional agency",
+      "execution": "POST /ai/suggestions",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Prompt, selected context and budget",
+      "success": "Send minimal approved data; return draft suggestion",
+      "failure": "Provider failure leaves content unchanged",
+      "acceptance": "No auto-publish; no private data beyond authorized scope",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-AGY-005",
+      "requirements": [
+        "REQ-060"
+      ],
+      "priority": "P2",
+      "title": "Revoke external integration",
+      "surface_id": "ai",
+      "actor": "A",
+      "owner": "Core optional agency",
+      "execution": "DELETE /ai/connections/{id}",
+      "authorization": "usxo_manage_agency",
+      "input": "Provider ID and confirmation",
+      "success": "Disable access and remove local credentials where applicable",
+      "failure": "Remote revocation failure disclosed; local access disabled",
+      "acceptance": "Subsequent requests denied; normal theme works",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-DEV-001",
+      "requirements": [
+        "REQ-018"
+      ],
+      "priority": "P1",
+      "title": "Register extension adapter",
+      "surface_id": "engineering",
+      "actor": "DEV",
+      "owner": "Core SDK",
+      "execution": "Internal registration hook / repository SDK",
+      "authorization": "trusted extension registration",
+      "input": "Versioned adapter manifest and capabilities",
+      "success": "Validate interface and supported version; register extension",
+      "failure": "Duplicate/incompatible adapter rejected safely",
+      "acceptance": "Sample extension works without core edits",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-QA-001",
+      "requirements": [
+        "REQ-064",
+        "REQ-065"
+      ],
+      "priority": "P0",
+      "title": "Record compatibility evidence",
+      "surface_id": "engineering",
+      "actor": "QA",
+      "owner": "Repository",
+      "execution": "Repository evidence runner",
+      "authorization": "Repository QA authorization; no WP write endpoint",
+      "input": "Versions, fixture results and artifacts",
+      "success": "Mark only tested combination verified; tie to commit",
+      "failure": "Missing or failed evidence never certified",
+      "acceptance": "Unverified version remains unknown; failed tests visible",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-QA-002",
+      "requirements": [
+        "REQ-067"
+      ],
+      "priority": "P0",
+      "title": "Review visual regression baseline",
+      "surface_id": "engineering",
+      "actor": "QA",
+      "owner": "Repository",
+      "execution": "Repository visual regression runner",
+      "authorization": "Repository QA authorization; no WP write endpoint",
+      "input": "Baseline and candidate, intentional change approval",
+      "success": "Record diff and manual review outcome",
+      "failure": "Unexpected change remains blocking per release policy",
+      "acceptance": "Known changed screenshot flagged; approval recorded",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-QA-003",
+      "requirements": [
+        "REQ-069",
+        "REQ-071"
+      ],
+      "priority": "P0",
+      "title": "Record requirement acceptance",
+      "surface_id": "engineering",
+      "actor": "QA",
+      "owner": "Repository",
+      "execution": "Repository acceptance review",
+      "authorization": "Repository QA authorization; no WP write endpoint",
+      "input": "Requirement ID, commit, test evidence and reviewer",
+      "success": "Update ledger to verified only when gates pass",
+      "failure": "Missing evidence refuses verified status",
+      "acceptance": "Proposed or failing requirement cannot be marked verified",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CFG-001",
+      "requirements": [
+        "REQ-017"
+      ],
+      "priority": "P0",
+      "title": "Migrate configuration schema",
+      "surface_id": "runtime",
+      "actor": "SYS",
+      "owner": "Owning package",
+      "execution": "Internal migration runner / authorized WP-CLI",
+      "authorization": "Internal trusted hook; no public write route",
+      "input": "Source version, target version and stored config",
+      "success": "Run idempotent migration with checkpoint and validation",
+      "failure": "Stop on failure; retain recovery state and old data where safe",
+      "acceptance": "Repeat migration; same output; simulated interruption recoverable",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CFG-002",
+      "requirements": [
+        "REQ-017"
+      ],
+      "priority": "P0",
+      "title": "Export configuration",
+      "surface_id": "configuration",
+      "actor": "A",
+      "owner": "Owning package",
+      "execution": "GET /configuration/export",
+      "authorization": "owning domain capability",
+      "input": "Scope and export format",
+      "success": "Emit versioned config with checksums and dependency metadata",
+      "failure": "Redaction/serialization failure blocks export",
+      "acceptance": "Secrets absent and checksums validate",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CFG-003",
+      "requirements": [
+        "REQ-017"
+      ],
+      "priority": "P0",
+      "title": "Preview configuration import",
+      "surface_id": "configuration",
+      "actor": "A",
+      "owner": "Owning package",
+      "execution": "POST /configuration/preview",
+      "authorization": "owning domain capability",
+      "input": "Bounded file and desired scope",
+      "success": "Validate schema, checksum, dependencies and conflicts; produce diff",
+      "failure": "Reject invalid file without writes",
+      "acceptance": "Invalid checksum rejected; valid preview no mutations",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-CFG-004",
+      "requirements": [
+        "REQ-017"
+      ],
+      "priority": "P0",
+      "title": "Apply configuration import",
+      "surface_id": "configuration",
+      "actor": "A",
+      "owner": "Owning package",
+      "execution": "POST /configuration/import",
+      "authorization": "owning domain capability",
+      "input": "Preview hash, selected conflicts and revision",
+      "success": "Apply supported settings with recovery journal",
+      "failure": "Stale preview refused; partial failure recoverable",
+      "acceptance": "Reimport idempotent; rollback restores prior scope",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-013",
+      "requirements": [
+        "REQ-083"
+      ],
+      "priority": "P1",
+      "title": "Inspect compatibility record",
+      "surface_id": "compatibility",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "GET /integrations/{id}/evidence",
+      "authorization": "usxo_manage_integrations or native editor permission",
+      "input": "Plugin/version/fixture filter",
+      "success": "Show evidence date, scope and known issues",
+      "failure": "No evidence means unverified",
+      "acceptance": "Exact tested version distinguished from unknown version",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-INT-014",
+      "requirements": [
+        "REQ-040"
+      ],
+      "priority": "P1",
+      "title": "Export compatibility report",
+      "surface_id": "compatibility",
+      "actor": "A",
+      "owner": "Theme/Core adapter",
+      "execution": "GET /integrations/report",
+      "authorization": "usxo_manage_integrations or native editor permission",
+      "input": "Requested diagnostic scope",
+      "success": "Redact paths, secrets and private metadata as appropriate",
+      "failure": "Redaction failure blocks download",
+      "acceptance": "Seeded secret absent; evidence IDs preserved",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-013",
+      "requirements": [
+        "REQ-041",
+        "REQ-073"
+      ],
+      "priority": "P1",
+      "title": "Cancel audit job",
+      "surface_id": "audit-list",
+      "actor": "E",
+      "owner": "SXO",
+      "execution": "POST /audits/{id}/cancel",
+      "authorization": "usxo_run_audits + edit_post(target) + job access",
+      "input": "Job ID and cancel request",
+      "success": "Stop future work at safe checkpoint; mark canceled",
+      "failure": "Already completed job returns final state",
+      "acceptance": "Canceled job stops queued work and never reports pass for missing checks",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-014",
+      "requirements": [
+        "REQ-048"
+      ],
+      "priority": "P1",
+      "title": "Connect authorized analytics source",
+      "surface_id": "analytics",
+      "actor": "A",
+      "owner": "SXO",
+      "execution": "POST /analytics/connections",
+      "authorization": "usxo_manage_sxo",
+      "input": "Provider choice, selected site and allowed scopes",
+      "success": "Connect using minimum permissions; show authorized data freshness",
+      "failure": "Failed auth leaves integration disconnected",
+      "acceptance": "Revoked provider returns disconnected; no private form data",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-SXO-015",
+      "requirements": [
+        "REQ-048"
+      ],
+      "priority": "P1",
+      "title": "Disconnect analytics source",
+      "surface_id": "analytics",
+      "actor": "A",
+      "owner": "SXO",
+      "execution": "DELETE /analytics/connections/{id}",
+      "authorization": "usxo_manage_sxo",
+      "input": "Provider ID and confirmation",
+      "success": "Stop collection and remove local authorization; disclose retention",
+      "failure": "Revocation failure reported; local collection disabled",
+      "acceptance": "No new events transmitted after disconnect",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-TPL-010",
+      "requirements": [
+        "REQ-024"
+      ],
+      "priority": "P1",
+      "title": "List and filter templates",
+      "surface_id": "templates",
+      "actor": "E",
+      "owner": "Core",
+      "execution": "GET /templates",
+      "authorization": "edit_post(target) or mapped template edit permission",
+      "input": "Location, status and bounded pagination",
+      "success": "Return only readable templates and current assignment status",
+      "failure": "Invalid filter safely rejected",
+      "acceptance": "Private drafts excluded from unauthorized list",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-PERF-007",
+      "requirements": [
+        "REQ-076"
+      ],
+      "priority": "P1",
+      "title": "Review asset recommendation",
+      "surface_id": "performance",
+      "actor": "A",
+      "owner": "Theme",
+      "execution": "GET /performance/assets",
+      "authorization": "edit_theme_options",
+      "input": "Finding ID",
+      "success": "Show suggested optimization and dependencies without automatic removal",
+      "failure": "Unknown owner or impact shown as unknown",
+      "acceptance": "Plugin assets unchanged; dependency warning visible",
+      "status": "proposed",
+      "evidence": null
+    },
+    {
+      "action_id": "ACT-MOT-003",
+      "requirements": [
+        "REQ-029"
+      ],
+      "priority": "P2",
+      "title": "Evaluate visual editor prototype",
+      "surface_id": "engineering",
+      "actor": "QA",
+      "owner": "Repository",
+      "execution": "Repository QA prototype",
+      "authorization": "Repository QA authorization; no WP write endpoint",
+      "input": "Prototype and portability fixture",
+      "success": "Record undo/redo, keyboard, render and content portability results",
+      "failure": "Failed portability blocks editor commitment",
+      "acceptance": "Exported native content survives prototype deactivation",
+      "status": "proposed",
+      "evidence": null
+    }
+  ],
+  "verified_actions": 0
+}

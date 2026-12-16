@@ -1,0 +1,292 @@
+/*
+Theme Name: Universal SXO
+Description: A modular, performance-focused and search experience optimized multipurpose WordPress theme.
+Version: 0.1.0-dev
+Author: Universal SXO Development Team
+Requires at least: 7.2
+Requires PHP: 8.5
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: universal-sxo
+Tags: custom-logo, custom-menu, featured-images, translation-ready, wide-blocks
+*/
+
+/* ========================================
+   01. Foundation
+======================================== */
+
+:root {
+    --usxo-color-primary:
+        var(--wp--preset--color--primary, #2563eb);
+
+    --usxo-color-text:
+        var(--wp--preset--color--foreground, #111827);
+
+    --usxo-color-background:
+        var(--wp--preset--color--background, #ffffff);
+
+    --usxo-color-border: #e2e8f0;
+
+    --usxo-container-width: 1200px;
+    --usxo-container-padding: 24px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--usxo-color-text);
+    background: var(--usxo-color-background);
+    font-family: system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--usxo-color-primary);
+    text-underline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--usxo-color-primary);
+    outline-offset: 4px;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    max-width: 100%;
+}
+
+/* ========================================
+   02. Layout
+======================================== */
+
+.usxo-container {
+    width: 100%;
+    max-width: var(--usxo-container-width);
+    margin-inline: auto;
+    padding-inline: var(--usxo-container-padding);
+}
+
+.usxo-site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.usxo-main {
+    flex: 1;
+    width: 100%;
+    padding-block: 64px;
+}
+
+/* ========================================
+   03. Header
+======================================== */
+
+.usxo-header {
+    border-bottom: 1px solid var(--usxo-color-border);
+}
+
+.usxo-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    min-height: 80px;
+    padding-block: 16px;
+}
+
+.usxo-site-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.usxo-site-title a {
+    color: var(--usxo-color-text);
+    text-decoration: none;
+}
+
+.usxo-site-description {
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.custom-logo {
+    width: auto;
+    max-width: 220px;
+    max-height: 64px;
+}
+
+.usxo-navigation ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.usxo-navigation li ul {
+    display: block;
+    padding-inline-start: 16px;
+}
+
+.usxo-navigation a {
+    color: var(--usxo-color-text);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.usxo-navigation a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   04. Content
+======================================== */
+
+.usxo-entry {
+    margin-bottom: 48px;
+}
+
+.usxo-entry-title {
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.2;
+    margin: 0 0 24px;
+}
+
+.usxo-entry-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.usxo-entry-content {
+    max-width: 100%;
+}
+
+.usxo-entry-content iframe,
+.usxo-entry-content video {
+    max-width: 100%;
+}
+
+.usxo-entry-content > * + * {
+    margin-top: 20px;
+}
+
+.usxo-entry-image {
+    margin-bottom: 24px;
+}
+
+.aligncenter {
+    margin-inline: auto;
+}
+
+.alignleft {
+    float: left;
+    margin: 0 24px 16px 0;
+}
+
+.alignright {
+    float: right;
+    margin: 0 0 16px 24px;
+}
+
+/* ========================================
+   05. Footer
+======================================== */
+
+.usxo-footer {
+    padding-block: 28px;
+    border-top: 1px solid var(--usxo-color-border);
+}
+
+.usxo-footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* ========================================
+   06. Accessibility
+======================================== */
+
+.screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.screen-reader-text:focus {
+    position: fixed;
+    top: 12px;
+    inset-inline-start: 12px;
+    z-index: 99999;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 12px 18px;
+    clip-path: none;
+    background: #ffffff;
+    color: #111827;
+}
+
+/* ========================================
+   07. Responsive Foundation
+======================================== */
+
+@media (max-width: 767px) {
+    :root {
+        --usxo-container-padding: 16px;
+    }
+
+    .usxo-header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .usxo-navigation ul {
+        gap: 12px;
+    }
+
+    .usxo-main {
+        padding-block: 40px;
+    }
+
+    .alignleft,
+    .alignright {
+        float: none;
+        margin-inline: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
